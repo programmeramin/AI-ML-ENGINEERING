@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pandas ও NumPy Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f9;--card:#fff;--ink:#1b2140;--mute:#5d647f;--line:#dfe3ee;--code:#171c33;--codeink:#e6e9f7;--cm:#7f89b5;--pd:#4d3fd6;--pdt:#ebe9fd;--np:#0b8a7f;--npt:#dcf3f0;--warn:#b4531a;--warnt:#fdeee2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12152a;--card:#1b2040;--ink:#e8ebfa;--mute:#9ba3c7;--line:#2b3159;--code:#0d1022;--pdt:#2a2760;--npt:#12413f;--pd:#9b92ff;--np:#4fd1c3;--warn:#f0a56a;--warnt:#3b2a1d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12152a;--card:#1b2040;--ink:#e8ebfa;--mute:#9ba3c7;--line:#2b3159;--code:#0d1022;--pdt:#2a2760;--npt:#12413f;--pd:#9b92ff;--np:#4fd1c3;--warn:#f0a56a;--warnt:#3b2a1d}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px);height:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+.bar-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tab{font:inherit;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 18px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"].p{background:var(--pd);border-color:var(--pd);color:#fff}
+.tab[aria-selected="true"].n{background:var(--np);border-color:var(--np);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#0d1022!important}}
+.tab:focus-visible,input:focus-visible,.cp:focus-visible,summary:focus-visible{outline:3px solid var(--pd);outline-offset:2px}
+input{font:inherit;flex:1;min-width:160px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:10px;padding:16px 18px;min-width:0}
+.card h2{font-size:19px;margin:0 0 4px;font-weight:600}
+.card h2 span{color:var(--ac);margin-right:8px}
+.when{margin:0 0 10px;color:var(--mute);font-size:15px}
+.tip{margin:10px 0 0;font-size:14.5px;background:var(--warnt);color:var(--warn);padding:6px 10px;border-radius:8px}
+.code{position:relative;background:var(--code);border-radius:8px}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.65 "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--codeink)}
+.cm{color:var(--cm)}
+.cp{position:absolute;top:6px;right:6px;font:12px "Hind Siliguri",sans-serif;background:#2a3158;color:#e6e9f7;border:0;border-radius:6px;padding:2px 9px;cursor:pointer}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:600}
+details .code{margin-top:10px}
+.sec{font-size:15px;color:var(--mute);margin:0 0 14px}
+.hide{display:none!important}
+.empty{color:var(--mute);padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 50px}
+footer h2{font-size:19px;margin:0 0 8px}
+footer ul{margin:0;padding-left:20px}
+footer li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Pandas ও NumPy Cheat Sheet</h1>
+<p class="sub">AI/ML শেখার জন্য সহজ রেফারেন্স। প্রতিটা কার্ডে আছে কখন লাগে আর হাতে চালানোর মতো কোড। Copy চেপে সরাসরি চালিয়ে দেখো।</p>
+</header>
+<div class="bar"><div class="bar-in" role="tablist">
+<button class="tab p" role="tab" aria-selected="true" data-t="pd">Pandas</button>
+<button class="tab n" role="tab" aria-selected="false" data-t="np">NumPy</button>
+<input id="q" type="search" placeholder="খোঁজো: merge, axis, missing…" aria-label="খোঁজো">
+</div></div>
+<main>
+<details id="setup"><summary>নমুনা data (সব Pandas example এই df দিয়ে চলে)</summary>
+<p class="sec">দুইটা missing value (age, salary) আর শেষ সারিতে একটা duplicate ইচ্ছা করেই রাখা। df বদলালে আগে এই setup আবার চালাও।</p>
+<div class="code"><button class="cp">Copy</button><pre id="setupcode"></pre></div></details>
+<div id="out" class="grid"></div>
+<p id="none" class="empty hide">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খোঁজো।</p>
+</main>
+<footer>
+<h2>সাধারণ ভুল</h2>
+<ul>
+<li>Filter এ <code>and</code>/<code>or</code> নয়, <code>&amp;</code> আর <code>|</code> ব্যবহার করো, প্রতি শর্ত বন্ধনীতে।</li>
+<li>মান বসাতে <code>df.loc[শর্ত, "col"] = x</code>, chained indexing নয়।</li>
+<li>NumPy slice একটা view, মূল array বদলে যায়। আলাদা চাইলে <code>.copy()</code>।</li>
+<li><code>axis</code> উল্টো দিলে error আসে না, ফল ভুল আসে।</li>
+<li>Random এ seed দাও, নইলে ফল আবার পাবে না।</li>
+</ul>
+</footer>
+<script>
+var SETUP=`import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    "name":   ["Rahim","Karim","Sumi","Tina","Joy","Mitu","Rahim"],
+    "dept":   ["IT","HR","IT","Sales","Sales","IT","IT"],
+    "city":   ["Dhaka","Ctg","Dhaka","Khulna","Dhaka","Ctg","Dhaka"],
+    "age":    [25,30,22,28,np.nan,35,25],
+    "salary": [50000,65000,42000,48000,55000,np.nan,50000],
+    "joined": ["2023-01-10","2022-06-15","2024-03-01","2021-11-20",
+               "2023-08-05","2020-02-14","2023-01-10"],
+})`;
+var D={pd:[
+["Data চেনা","নতুন dataset হাতে এলে প্রথমে এই পাঁচটা চালাও।",`df.shape                    # (7, 6) মানে 7 row, 6 column
+df.info()                   # column, non-null সংখ্যা, dtype
+df.describe()               # count, mean, std, min, max
+df["dept"].value_counts()   # IT 4, Sales 2, HR 1
+df.isna().sum()             # কোন column এ কয়টা ফাঁক`],
+["loc বনাম iloc","loc নাম ধরে (শেষ অন্তর্ভুক্ত), iloc position ধরে (শেষ বাদ)।",`df.loc[0:2, ["name","salary"]]     # row 0, 1, 2 (তিনটাই)
+df.iloc[0:2, 0:2]                   # row 0, 1 আর column 0, 1
+df.iloc[-1]                         # শেষ row
+df.loc[df["dept"]=="IT", "name"]    # শর্ত + column নাম`],
+["Filter ও query","“IT এর ৩০ এর কম বয়সীদের দেখাও” ধরনের প্রশ্ন। ML এ segment ছাঁটতেও লাগে।",`df[(df["dept"]=="IT") & (df["age"]<30)]
+df[df["city"].isin(["Dhaka","Ctg"])]
+df[df["salary"].between(45000, 55000)]
+df[~(df["dept"]=="HR")]                    # HR বাদে বাকি
+df.query("dept == 'IT' and age < 30")      # পড়তে সহজ`,"প্রতি শর্ত বন্ধনীতে রাখো, আর &, | ব্যবহার করো।"],
+["Missing value","Model NaN নিতে পারে না। কম হলে row বাদ, নইলে মান বসাও।",`df.dropna(subset=["salary"])                       # row বাদ
+df["age"] = df["age"].fillna(df["age"].median())   # median দিয়ে ভরা
+df["salary"] = df["salary"].fillna(
+    df.groupby("dept")["salary"].transform("median"))   # বিভাগ অনুযায়ী
+df["city"] = df["city"].fillna(df["city"].mode()[0])    # category তে mode`],
+["Duplicate","একই record দুইবার থাকলে count, গড়, model সব বেঁকে যায়।",`df.duplicated().sum()                              # 1
+df = df.drop_duplicates().reset_index(drop=True)   # 6 row থাকবে
+df.drop_duplicates(subset=["name","joined"], keep="first")`],
+["Dtype বদলানো","CSV থেকে সংখ্যা বা তারিখ প্রায়ই text হয়ে আসে। ভুল dtype এ হিসাব ভুল হয়।",`df["joined"] = pd.to_datetime(df["joined"])
+df["year"] = df["joined"].dt.year
+df["age"] = df["age"].astype("Int64")         # NaN রেখে পূর্ণসংখ্যা
+df["dept"] = df["dept"].astype("category")    # মেমোরি কমে
+pd.to_numeric(pd.Series(["10","x","30"]), errors="coerce")   # [10, NaN, 30]`],
+["groupby + agg","“বিভাগ অনুযায়ী গড় বেতন, কর্মী সংখ্যা” ধরনের সব প্রশ্ন।",`df.groupby("dept")["salary"].mean()
+df.groupby("dept").agg(
+    avg_salary=("salary","mean"),
+    max_age=("age","max"),
+    headcount=("name","count"))
+df.groupby(["dept","city"]).size()          # দুই স্তরে গণনা`],
+["agg বনাম transform","agg দেয় গ্রুপ প্রতি একটা সারি। transform দেয় মূল table এর সমান size, তাই নতুন feature বানাতে দারুণ।",`df["dept_avg"] = df.groupby("dept")["salary"].transform("mean")
+df["vs_dept"]  = df["salary"] - df["dept_avg"]
+df["rank_in_dept"] = df.groupby("dept")["salary"].rank(ascending=False)`],
+["merge (SQL JOIN)","দুই table common key ধরে জোড়া। how: inner (দুই পাশে মেলা), left (বাঁয়ের সব), right (ডানের সব), outer (সব)।",`depts = pd.DataFrame({"dept":["IT","HR","Sales","Admin"],
+                      "manager":["Anis","Bina","Cyrus","Dola"]})
+pd.merge(df, depts, on="dept", how="left")
+pd.merge(df, depts, on="dept", how="left", validate="many_to_one")
+pd.merge(a, b, left_on="user_id", right_on="id")   # ভিন্ন নামের key`,"merge এর পর row বেড়ে গেলে key duplicate আছে। validate= দিয়ে ধরো।"],
+["concat ও join","merge = column ধরে, join = index ধরে, concat = শুধু জুড়ে দেওয়া।",`pd.concat([jan, feb], ignore_index=True)           # নিচে নিচে
+pd.concat([df[["name"]], df[["salary"]]], axis=1)   # পাশাপাশি
+depts.set_index("dept").join(df.set_index("dept"), how="left")`],
+["নতুন column","সবসময় সবচেয়ে দ্রুতটা বাছো: vectorized, তারপর map, শেষে apply।",`df["salary_k"] = df["salary"] / 1000                      # vectorized
+df["grade"] = np.where(df["salary"] > 50000, "high", "normal")
+df["city_code"] = df["city"].map({"Dhaka":1,"Ctg":2,"Khulna":3})   # map
+df["label"] = df.apply(lambda r: f"{r['name']} ({r['dept']})", axis=1)   # ধীর`],
+["pivot_table ও crosstab","Report বানানো (বিভাগ × শহর), আর wide ↔ long রূপান্তর।",`df.pivot_table(index="dept", columns="city", values="salary",
+               aggfunc="mean", fill_value=0, margins=True)
+pd.crosstab(df["dept"], df["city"], normalize="index")   # সারি প্রতি শতকরা
+df.melt(id_vars=["name"], value_vars=["age","salary"],
+        var_name="feature", value_name="value")          # wide → long`],
+["Sort ও top-N","“সবচেয়ে বেশি বেতনের ৩ জন” ধরনের প্রশ্ন।",`df.sort_values(["dept","salary"], ascending=[True, False])
+df.nlargest(3, "salary")
+df.nsmallest(2, "age")
+df["salary_rank"] = df["salary"].rank(ascending=False, method="dense")`],
+[".str ও .dt","Text থেকে অংশ বের করা, আর তারিখ থেকে feature (মাস, বার, weekend কিনা)।",`df["name"].str.upper()
+df["name"].str.contains("im", case=False)
+df["month"]   = df["joined"].dt.month        # আগে to_datetime করো
+df["weekday"] = df["joined"].dt.day_name()
+df["tenure_days"] = (pd.Timestamp("2026-11-06") - df["joined"]).dt.days`],
+["Time series","Moving average দিয়ে noise কমানো, আগের দিনের মান (lag) feature বানানো।",`s = pd.DataFrame({"amount":[100,120,90,150,130,170,160]},
+    index=pd.date_range("2026-10-01", periods=7, freq="D"))
+s["ma3"]  = s["amount"].rolling(3).mean()     # ৩ দিনের গড়
+s["lag1"] = s["amount"].shift(1)              # গতকালের মান
+s["amount"].resample("W").sum()               # সাপ্তাহিক যোগফল`],
+["Encoding","Model শুধু সংখ্যা বোঝে, তাই category কে সংখ্যায় বদলাও।",`pd.get_dummies(df, columns=["city"], drop_first=True, dtype=int)   # One-hot
+pd.Series(["S","L","M"]).map({"S":0,"M":1,"L":2})                  # Ordinal
+df["city_freq"] = df["city"].map(df["city"].value_counts(normalize=True))`],
+["copy বনাম view","Filter করা অংশে মান বসাতে ভুল পদ্ধতিতে মান বসে না, বা মূল df বদলে যায়।",`df[df["dept"]=="IT"]["salary"] = 0          # ভুল: chained indexing
+df.loc[df["dept"]=="IT", "salary"] = 0        # ঠিক
+it_df = df[df["dept"]=="IT"].copy()           # আলাদা টুকরো নিলে .copy()`]
+],np:[
+["List বনাম ndarray","লক্ষ লক্ষ সংখ্যার গণিতে array অনেক দ্রুত, কারণ কাজ C তে চলে।",`[1, 2] * 2               # [1, 2, 1, 2]  list পুনরাবৃত্তি করে
+np.array([1, 2]) * 2     # [2 4]         প্রতিটা element গুণ হয়
+arr = np.arange(1_000_000)
+arr * 2                  # loop ছাড়াই পুরো array`],
+["shape, ndim, dtype","Model এ data দেওয়ার আগে আকার যাচাই। “shape mismatch” এর প্রথম পরীক্ষা।",`img = np.zeros((28, 28, 3), dtype=np.uint8)
+img.shape    # (28, 28, 3)
+img.ndim     # 3
+img.size     # 2352
+X = np.random.rand(100, 5)           # 100 নমুনা, 5 feature
+X.astype(np.float32).dtype           # মেমোরি অর্ধেক`],
+["reshape","Model যে আকার চায় সেই আকারে সাজাও। -1 মানে NumPy নিজে হিসাব করবে।",`x = np.arange(12)
+x.reshape(3, 4)          # 3 row, 4 column
+x.reshape(-1, 6)         # (2, 6)
+np.array([1,2,3]).reshape(-1, 1)   # (3,1) column vector, sklearn এ লাগে
+x.ravel()                # 1D view (দ্রুত)
+x.flatten()              # 1D copy (নিরাপদ)`],
+["Indexing ও mask","নির্দিষ্ট অংশ তোলা: একটা feature column, শর্ত মেলা sample।",`scores = np.array([[70,85,90],[60,75,80],[95,88,92]])
+scores[1, 2]                      # 80
+scores[:, 0]                      # প্রথম পরীক্ষার সব নম্বর
+scores[0:2, 1:]                   # উপরের ২ row, ডানের ২ column
+scores[scores > 85]               # [90 95 88 92]
+scores[scores.mean(axis=1) > 80]  # গড় ৮০ এর বেশি যাদের`],
+["View বনাম copy","ভুলে মূল data বদলে ফেলা ঠেকাও। Train/test বানাতে বিশেষ সতর্ক থাকো।",`a = np.arange(5)
+v = a[1:4]; v[0] = 99
+a                      # [ 0 99  2  3  4]  মূল বদলে গেল!
+c = a[1:4].copy()      # আলাদা কপি, নিরাপদ
+np.shares_memory(a, v) # True`,"slice = view, fancy indexing (a[[0,2]]) = copy।"],
+["Broadcasting","Loop ছাড়া আলাদা shape এর array একসাথে গণনা। নিয়ম: shape ডান দিক থেকে মেলে, প্রতি মাত্রা সমান বা 1 হতে হবে।",`X = np.array([[1.,2.,3.],[4.,5.,6.],[7.,8.,9.]])
+X - X.mean(axis=0)                          # প্রতি column থেকে তার গড় বিয়োগ
+(X - X.mean(axis=0)) / X.std(axis=0)        # z-score standardization
+np.arange(3).reshape(3,1) + np.arange(3).reshape(1,3)   # (3,3)
+# np.arange(3) + np.arange(4)   # ValueError, shape মেলে না`],
+["axis","axis=0 মানে সেই মাত্রা ভেঙে ফেলা, তাই column এর ফল। axis=1 মানে row এর ফল।",`scores.mean(axis=0)     # প্রতি পরীক্ষার গড় (column ধরে)
+scores.mean(axis=1)     # প্রতি ছাত্রের গড় (row ধরে)
+scores.sum(axis=1, keepdims=True)   # shape (3,1), broadcasting এ কাজে লাগে
+scores.argmax(axis=1)   # প্রতি ছাত্রের সেরা পরীক্ষার index`,"উল্টো দিলে error আসে না, ফল ভুল আসে।"],
+["Vectorization ও @","Python loop এর বদলে এক অপারেশন। * হলো element-wise, @ হলো আসল matrix গুণ।",`x = np.array([1., 2., 3., 4.])
+x ** 2 + 1                                   # loop লাগে না
+sigmoid = lambda z: 1 / (1 + np.exp(-z))
+A @ B                  # matrix গুণ, A * B নয়
+out = Xb @ W + 0.1     # layer = input @ weights + bias
+mse = np.mean((y_true - y_pred) ** 2)`],
+["where, argmax, argsort","শর্ত অনুযায়ী মান বসানো, সেরা class বাছা, top-N খোঁজা।",`s = np.array([55, 82, 91, 47, 76])
+np.where(s >= 60, "pass", "fail")      # label বানানো
+s.argmax()                             # 2
+np.argsort(s)[::-1][:3]                # top-3 এর index
+probs.argmax(axis=1)                   # প্রতি নমুনার predicted class`],
+["concatenate ও stack","Feature জোড়া, bias column যোগ, batch বানানো।",`np.concatenate([a, b], axis=0)   # নিচে নিচে (vstack এর মতো)
+np.hstack([a, a])                # পাশাপাশি
+np.stack([a, a])                 # নতুন axis তৈরি
+X_bias = np.hstack([np.ones((len(X), 1)), X])   # bias column`],
+["Random ও seed","Shuffle, train/test ভাগ, weight এর শুরুর মান। Seed ছাড়া ফল আবার পাওয়া যায় না।",`rng = np.random.default_rng(42)
+rng.integers(0, 10, size=5)
+rng.normal(loc=0, scale=1, size=(3, 2))
+idx = rng.permutation(len(X))              # শাফল করা index
+cut = int(0.8 * len(X))
+X_train, X_test = X[idx[:cut]], X[idx[cut:]]`],
+["Linear algebra","Linear regression, PCA, distance মাপার ভিত্তি।",`np.linalg.solve(A, b)     # inv এর চেয়ে ভালো
+np.linalg.det(A)
+np.linalg.norm([3, 4])    # 5.0 (L2 দৈর্ঘ্য)
+vals, vecs = np.linalg.eig(np.cov(Xc, rowvar=False))   # PCA
+w = np.linalg.lstsq(X, y, rcond=None)[0]               # least squares`],
+["NaN সামলানো","একটা NaN পুরো গড়কে NaN করে দেয়, তাই NaN-সচেতন function লাগে।",`a = np.array([1., np.nan, 3.])
+a.mean()                  # nan
+np.nanmean(a)             # 2.0
+np.isnan(a)               # [False True False]
+a[~np.isnan(a)]           # NaN বাদ
+a[np.isnan(a)] = np.nanmean(a)   # গড় বসানো`,"np.nan == np.nan হয় False, তাই == নয়, isnan ব্যবহার করো।"]
+]};
+var out=document.getElementById("out"),cur="pd",q=document.getElementById("q");
+function code(txt){var w=document.createElement("div");w.className="code";var b=document.createElement("button");b.className="cp";b.textContent="Copy";b.setAttribute("aria-label","কোড copy করো");b.onclick=function(){try{navigator.clipboard.writeText(txt).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1400)})}catch(e){}};var p=document.createElement("pre");txt.split("\n").forEach(function(l,i){if(i)p.appendChild(document.createTextNode("\n"));var k=l.indexOf("#");if(k>-1){p.appendChild(document.createTextNode(l.slice(0,k)));var s=document.createElement("span");s.className="cm";s.textContent=l.slice(k);p.appendChild(s)}else p.appendChild(document.createTextNode(l))});w.appendChild(b);w.appendChild(p);return w}
+function render(){out.textContent="";var ac=cur=="pd"?"var(--pd)":"var(--np)";D[cur].forEach(function(c,i){var d=document.createElement("section");d.className="card";d.style.setProperty("--ac",ac);var h=document.createElement("h2");var n=document.createElement("span");n.textContent=i+1;h.appendChild(n);h.appendChild(document.createTextNode(c[0]));var w=document.createElement("p");w.className="when";w.textContent=c[1];d.appendChild(h);d.appendChild(w);d.appendChild(code(c[2]));if(c[3]){var t=document.createElement("p");t.className="tip";t.textContent="মনে রেখো: "+c[3];d.appendChild(t)}out.appendChild(d)});document.getElementById("setup").className=cur=="pd"?"":"hide";filter()}
+function filter(){var v=q.value.trim().toLowerCase(),n=0;Array.prototype.forEach.call(out.children,function(c){var m=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.classList.toggle("hide",!m);if(m)n++});document.getElementById("none").classList.toggle("hide",n>0)}
+document.getElementById("setupcode").textContent=SETUP;
+document.querySelector("#setup .cp").onclick=function(){var b=this;try{navigator.clipboard.writeText(SETUP).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1400)})}catch(e){}};
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){t.onclick=function(){cur=t.dataset.t;Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(x){x.setAttribute("aria-selected",x===t)});render()}});
+q.oninput=filter;render();
+</script>
+</body>
+</html>

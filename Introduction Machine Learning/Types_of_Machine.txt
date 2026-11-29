@@ -7,3 +7,42 @@ Type of machine learning
 
 1. Classification => categorical value like as Tiger => Man => Bird => Dog => Cate
 2. Regression Contineous Value => Nagative value theke positive infinte value hote pare
+
+
+
+                        Classification
+                              '
+                              Regression
+                               Cate
+            Age => Salary => Marital => Grade => Loan = Yes or No
+
+
+
+                                    Regression
+                                ------------------
+                    Marital => Company => Promotion => Age => Salary
+                                       
+                                       Salary
+                                        10
+                                 Prediction Salary Model
+                                        20  
+                                         
+
+
+Mean Median => Means Centrality
+
+Range => min 20  max 200 ekhane range 200 - 20 = 180
+
+
+Variance => 
+STD => 
+
+
+Quartile    20, 21, 22, 23, 24, 25 200    
+
+Q1 21 + 22 / 2 = 21.5
+
+Q3 25 + 200 = 112.5
+
+
+IQR = Q3 - A1 
